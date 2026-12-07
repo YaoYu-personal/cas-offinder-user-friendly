@@ -109,13 +109,20 @@ def download(url, path):
                     last = now
                     if total:
                         pct = 100.0 * done / total
+                        elapsed = now - started
                         # only this run's bytes, or a resumed download
                         # reports a speed it never had
-                        speed = (done - start_bytes) / max(now - started, 0.001)
-                        left = (total - done) / speed if speed else 0
-                        sys.stdout.write(
-                            "\r  %5.1f%%  of %s   about %d min left   "
-                            % (pct, human(total), left / 60 + 0.5))
+                        speed = (done - start_bytes) / max(elapsed, 0.001)
+                        if elapsed < 2.5:
+                            # too early for the speed to mean anything, and a
+                            # wild figure that then changes looks broken
+                            sys.stdout.write("\r  %5.1f%%  of %s          "
+                                             % (pct, human(total)))
+                        else:
+                            left = (total - done) / speed if speed else 0
+                            sys.stdout.write(
+                                "\r  %5.1f%%  of %s   about %d min left   "
+                                % (pct, human(total), left / 60 + 0.5))
                     else:
                         sys.stdout.write("\r  %s downloaded   " % human(done))
                     sys.stdout.flush()

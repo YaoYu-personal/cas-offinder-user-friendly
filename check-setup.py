@@ -105,6 +105,16 @@ if engine is not None:
         binary = engine.find_binary()
     except Exception as exc:
         note("Looking for cas-offinder failed: %s" % exc)
+else:
+    # the app's own code could not be loaded, so look in the obvious places
+    # ourselves rather than reporting the search program as missing when it
+    # is sitting right here
+    for candidate in (env_bin, os.path.join(HERE, "cas-offinder.exe"),
+                      os.path.join(HERE, "cas-offinder"),
+                      os.path.join(WEB, "cas-offinder.exe")):
+        if candidate and os.path.isfile(candidate):
+            binary = candidate
+            break
 
 if binary:
     ok("Found the search program: %s" % binary)
@@ -237,10 +247,10 @@ try:
     ok("Port 8765 is free, so the app can start.")
 except OSError:
     note("Port 8765 is already in use. Most likely the app is already "
-         "running - look for another Command Prompt window, or open "
+         "running: look for another black window, or open "
          "http://127.0.0.1:8765 in your browser. If you want a second copy, "
-         "start it with a different port: set PORT=8766 and then "
-         "python server.py")
+         "just double-click 3-START-APP.bat again - it notices and uses the "
+         "next free address.")
 finally:
     sock.close()
 
