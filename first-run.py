@@ -83,6 +83,11 @@ def main():
             code = fh.read()
         g = {"__name__": "__main__", "__file__": check}
         exec(compile(code, check, "exec"), g)
+        # a MISSING line means setup is not finished, so say so rather than
+        # printing "setup finished". A genome is still to come at this point,
+        # which is normal, so it does not count here.
+        if g.get("problems"):
+            return 1
     return 0
 
 

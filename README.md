@@ -119,7 +119,10 @@ A black window opens and:
   about 190 KB, from the official Cas-OFFinder release — and puts it in the
   folder for you;
 * then prints a line for everything else it checked: `OK` for what is ready,
-  `MISSING` for what is not, with what to do about it.
+  `MISSING` for what is not, with what to do about it. The last line says either
+  "Setup finished" or that something above needs fixing. A genome is still to
+  come, so it is normal at this point for the genome line to say there is none
+  yet.
 
 It needs the internet for this one step, and it changes nothing else on your
 computer. Press any key to close the window when you have read it.
@@ -154,7 +157,9 @@ knows where the genome is and you have nothing to type in**.
 
 Expect 5–30 minutes depending on your connection. You can leave the window and
 do something else. If the download is interrupted, or you close the window, just
-run it again: it carries on from where it stopped instead of starting over.
+run it again: it carries on from where it stopped instead of starting over. (If
+you stop it with Ctrl+C, Windows then asks `Terminate batch job (Y/N)?` —
+either answer is fine.)
 
 > Prefer to download it in a browser? The file is
 > <https://hgdownload.soe.ucsc.edu/goldenPath/hg38/bigZips/hg38.2bit> (797 MB).
@@ -166,7 +171,7 @@ run it again: it carries on from where it stopped instead of starting over.
 **Double-click `3-START-APP.bat`.** Two things happen: a black window prints
 
 ```
-Cas-OFFinder web app running at http://127.0.0.1:8765
+Cas-OFFinder web app running at http://127.0.0.1:8765/
 Press Ctrl+C to stop.
 ```
 
@@ -177,7 +182,8 @@ Two things to know about that black window:
 
 * **Leave it open.** It *is* the app. Closing it stops the app, and the page in
   your browser stops working.
-* To stop the app when you are finished, close that window.
+* To stop the app when you are finished, **close that window**. (Ctrl+C also
+  works, but then Windows asks `Terminate batch job (Y/N)?` — answer `Y`.)
 
 Nothing is published to the internet by this. `127.0.0.1` means "this computer
 only"; nobody else can reach the page, and your sequences never leave your
@@ -289,17 +295,16 @@ guides in the box are the same length. The tool requires equal-length guides.
 
 **The browser shows "can't reach this page"**
 The app is not running. Look for the black window; if it is gone, start the app
-again (Step 7).
+again (Step 6). If a window is open, check the address it printed — if you
+started the app twice, the second copy is on a different address, such as
+`http://127.0.0.1:8766`.
 
-**The page loads but looks wrong, or shows results you did not ask for**
-Something else on your computer is already using the same address — this happens
-if you have another copy of the tool running, including one inside WSL. Stop the
-other copy, or start this one on a different address: in the black window type
-`set PORT=8766` then `python server.py`, and open <http://127.0.0.1:8766>.
-
-**"Address already in use" when starting the app**
-The app is already running in another window. Open
-<http://127.0.0.1:8765> instead of starting a second copy.
+**You started the app twice, or something else is on the same address**
+`3-START-APP.bat` notices and says so, then starts that copy on the next free
+address — read the line it prints and use that address. If you only want one
+copy, close the extra window and use <http://127.0.0.1:8765>. (This also comes
+up if you have another copy of the tool running elsewhere on the machine, for
+example inside WSL.)
 
 **The search runs for a very long time**
 A whole-genome search takes minutes, not seconds, and a wider setting costs a
@@ -357,9 +362,9 @@ stays where it is too.
 | `cas-offinder.exe` | the search engine — `1-SETUP.bat` puts it here |
 | `genomes\` | where `2-GET-GENOME.bat` puts the genome |
 
-`first-run.py`, `get-genome.py` and `check-setup.py` are what those `.bat` files
-run; you never need to call them yourself, but you can read them — they are
-short.
+`first-run.py`, `get-genome.py`, `start-app.py` and `check-setup.py` are what
+those `.bat` files run; you never need to call them yourself, but you can read
+them — they are short.
 
 A full description of what the tool can do — scores, bulges, the alignment view,
 exports — is in [offinder-web/README.md](offinder-web/README.md).

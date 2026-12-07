@@ -24,6 +24,7 @@ WEB = os.path.join(HERE, "offinder-web")
 
 problems = []
 notes = []
+genome_ready = False
 
 
 def ok(msg):
@@ -190,7 +191,9 @@ else:
         if os.path.isfile(path):
             size = os.path.getsize(path) / (1024.0 ** 3)
             ok("%s: %s (%.1f GB)" % (name, path, size))
+            genome_ready = True
             if size < 0.1:
+                genome_ready = False
                 note("%s is much smaller than a real genome (hg38.2bit is "
                      "about 0.8 GB). The download may have been cut short."
                      % name)
@@ -203,6 +206,7 @@ else:
                 ok("%s: folder %s with %d sequence file(s)."
                    % (name, path, len(fa)))
                 found_any = True
+                genome_ready = True
             else:
                 missing("%s: the folder %s has no .fa, .fasta or .2bit files "
                         "in it." % (name, path),
@@ -221,8 +225,8 @@ else:
                     "Clear that box in the app, or set it to the GTF file "
                     "you downloaded. Gene names are optional.")
     if not found_any:
-        note("No usable genome is set yet. Step 5 of the guide has the "
-             "download link.")
+        note("No usable genome is set yet. Double-click 2-GET-GENOME.bat to "
+             "download one.")
 
 # ------------------------------------------------------------------ port ----
 header("The app's door number (port 8765)")
@@ -246,16 +250,21 @@ print("=" * 64)
 if problems:
     print("Not ready yet. %d thing%s to fix, listed above as MISSING."
           % (len(problems), "" if len(problems) == 1 else "s"))
-    print("Work through them in order; the guide's step numbers are given "
-          "with each one.")
+    print("Each MISSING line says what to do about it; work through them in "
+          "order.")
+elif not genome_ready:
+    print("Everything is installed, but there is no genome to search in yet.")
+    print("")
+    print("    Double-click 2-GET-GENOME.bat")
+    print("")
+    print("That downloads one and tells the app where it is. After that the "
+          "app is ready.")
 else:
-    print("Everything needed is in place. Start the app with:")
+    print("Everything needed is in place.")
     print("")
-    print("    cd offinder-web")
-    print("    python server.py")
+    print("    Double-click 3-START-APP.bat")
     print("")
-    print("then open http://127.0.0.1:8765 in your browser if it does not "
-          "open by itself.")
+    print("That starts the app and opens it in your browser.")
 if notes:
     print("")
     print("There %s also %d NOTE line%s above - those are not errors, just "

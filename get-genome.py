@@ -95,6 +95,7 @@ def download(url, path):
         total = (int(total) + done) if total else 0
         mode = "ab" if done else "wb"
         started = time.time()
+        start_bytes = done
         last = 0.0
         with open(path, mode) as out:
             while True:
@@ -108,7 +109,9 @@ def download(url, path):
                     last = now
                     if total:
                         pct = 100.0 * done / total
-                        speed = done / max(now - started, 0.001)
+                        # only this run's bytes, or a resumed download
+                        # reports a speed it never had
+                        speed = (done - start_bytes) / max(now - started, 0.001)
                         left = (total - done) / speed if speed else 0
                         sys.stdout.write(
                             "\r  %5.1f%%  of %s   about %d min left   "
