@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+genomes.json
+cas-offinder.exe
+*.2bit
+*.gtf
