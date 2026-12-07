@@ -4,3 +4,4 @@ genomes.json
 cas-offinder.exe
 *.2bit
 *.gtf
+genomes/

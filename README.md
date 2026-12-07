@@ -11,11 +11,17 @@ works without an internet connection once it is set up.
 on ordinary Windows. This was tested end to end on a stock Windows 11 laptop:
 Windows 11, Intel graphics, nothing special installed.
 
-You will type a few commands, but every one of them is written out below for you
-to copy. You do not need to understand them.
+After the two installers in steps 1 and 2, the rest is **three files you
+double-click, in order**:
 
-**Time needed:** about 20 minutes of your attention, plus a long download (the
-human genome is 800 MB) that you can leave running.
+| | |
+|---|---|
+| **1-SETUP.bat** | downloads the search engine and checks your computer — seconds |
+| **2-GET-GENOME.bat** | downloads the genome — about 800 MB, once per species |
+| **3-START-APP.bat** | starts the tool and opens it in your browser — this is the only one you use day to day |
+
+**Time needed:** about 20 minutes of your attention, plus the genome download,
+which you can leave running while you do something else.
 
 ---
 
@@ -25,7 +31,7 @@ human genome is 800 MB) that you can leave running.
 |---|---|
 | **Python** | The tool is written in Python. Python is the program that runs it. |
 | **Git** | How you get a copy of this project onto your computer, and how you get updates later. |
-| **cas-offinder.exe** | The actual search engine. It does the heavy work of scanning the genome. One small file. |
+| **cas-offinder.exe** | The actual search engine — it does the heavy work of scanning the genome. One small file, and `1-SETUP.bat` fetches it for you. |
 | **A genome file** | The DNA sequence to search in — human, mouse, or whatever you work on. This is the big download. |
 
 ---
@@ -102,131 +108,104 @@ the rest of the guide uses it.)*
 You now have a folder at `C:\Users\<your name>\Documents\cas-offinder-user-friendly`.
 You can open it in File Explorer and look at it.
 
-## Step 4 — Get the search engine (cas-offinder.exe)
+## Step 4 — Run 1-SETUP.bat
 
-This is the program that does the actual searching. It is a single file, and it
-is published by the people who wrote Cas-OFFinder.
+Open the project folder in File Explorer (it is in your Documents folder, called
+`cas-offinder-user-friendly`) and **double-click `1-SETUP.bat`**.
 
-1. Go to <https://github.com/snugel/cas-offinder/releases/tag/2.4.1>
-2. Under **Assets**, click **cas-offinder_windows_x86-64.zip** to download it
-   (about 190 KB — it is small).
-3. In File Explorer, find the downloaded zip in your Downloads folder,
-   **right-click it → Extract All… → Extract**.
-4. Inside you will find one file: **cas-offinder.exe**. Copy it (Ctrl+C) and
-   paste it (Ctrl+V) into your project folder
-   `Documents\cas-offinder-user-friendly` — the folder that contains the
-   `offinder-web` folder.
+A black window opens and:
 
-That is all. The app looks for `cas-offinder.exe` in that folder by itself; you
-do not have to tell it where the file is.
+* downloads **cas-offinder.exe** — the program that does the actual searching,
+  about 190 KB, from the official Cas-OFFinder release — and puts it in the
+  folder for you;
+* then prints a line for everything else it checked: `OK` for what is ready,
+  `MISSING` for what is not, with what to do about it.
 
-> Windows may warn you about running a downloaded program the first time. It is
-> the official release from the Cas-OFFinder project
-> (<https://github.com/snugel/cas-offinder>), published in 2021 and unchanged
-> since.
+It needs the internet for this one step, and it changes nothing else on your
+computer. Press any key to close the window when you have read it.
 
-## Step 5 — Download a genome
-
-The tool searches real DNA, so you need the DNA of the species you work on. One
-file is enough, and you only ever download it once.
-
-**Human (GRCh38 / hg38)** — click this link and the download starts:
-
-> <https://hgdownload.soe.ucsc.edu/goldenPath/hg38/bigZips/hg38.2bit>
+> Windows may warn you about a downloaded program the first time it runs. The
+> file comes from <https://github.com/snugel/cas-offinder>, the official
+> Cas-OFFinder project.
 >
-> **797 MB.** Expect 5–30 minutes depending on your connection.
+> If your office network blocks GitHub, do this by hand instead: download
+> <https://github.com/snugel/cas-offinder/releases/download/2.4.1/cas-offinder_windows_x86-64.zip>,
+> right-click it → **Extract All…**, and copy the `cas-offinder.exe` you get
+> into the project folder, next to the `.bat` files. That is all `1-SETUP.bat`
+> does.
 
-**Mouse (GRCm39 / mm39)**, if you work on mouse:
+## Step 5 — Run 2-GET-GENOME.bat
 
-> <https://hgdownload.soe.ucsc.edu/goldenPath/mm39/bigZips/mm39.2bit>
->
-> **780 MB.**
+The tool searches real DNA, so it needs the genome of the species you work on.
+This is the big download, and you only ever do it once per species.
 
-These come from UCSC, the standard public source for genome sequence.
-
-When it finishes:
-
-1. Make a folder for it — in File Explorer, go to `C:\`, right-click →
-   **New → Folder**, and name it `genomes`. (Anywhere works; `C:\genomes` is
-   just short and easy to type.)
-2. Move `hg38.2bit` into it, so the file sits at `C:\genomes\hg38.2bit`.
-
-Do **not** unzip or rename it. `.2bit` is the format the tool reads directly.
-
-> **Check the size when it is done.** A half-finished download is the most common
-> cause of strange errors later. Right-click the file → **Properties**: it should
-> say about 760 MB (which is how Windows writes 797 million bytes). If it is much
-> smaller, delete it and download again.
-
-## Step 6 — Check that everything is in place
-
-Back in the Command Prompt window (the one that is inside the project folder),
-type:
+**Double-click `2-GET-GENOME.bat`.** It asks which genome you want:
 
 ```
-python check-setup.py
+  1)  Human  (GRCh38 / hg38)   about 797 MB
+  2)  Mouse  (GRCm39 / mm39)   about 780 MB
+  q)  quit
 ```
 
-This looks around your computer and prints a line for each thing: `OK` for what
-is ready, `MISSING` for what is not, with what to do about it. It changes
-nothing.
+Type `1` and press Enter. It downloads the genome from UCSC — the standard
+public source for genome sequence — into a `genomes` folder inside the project,
+shows a percentage as it goes, and then saves the path so **the app already
+knows where the genome is and you have nothing to type in**.
 
-Fix anything it reports as `MISSING`, then run it again. When it says
-"Everything needed is in place", carry on.
+Expect 5–30 minutes depending on your connection. You can leave the window and
+do something else. If the download is interrupted, or you close the window, just
+run it again: it carries on from where it stopped instead of starting over.
 
-*(If you prefer clicking to typing: double-click **check-setup.bat** in the
-project folder instead. It does the same thing.)*
+> Prefer to download it in a browser? The file is
+> <https://hgdownload.soe.ucsc.edu/goldenPath/hg38/bigZips/hg38.2bit> (797 MB).
+> Put it anywhere you like — for example `C:\genomes\hg38.2bit` — do not unzip
+> or rename it, and type that path into the app's **Genome** box (see step 7).
 
-## Step 7 — Start the app
+## Step 6 — Run 3-START-APP.bat
 
-Type:
-
-```
-cd offinder-web
-python server.py
-```
-
-Two things happen: the black window prints
+**Double-click `3-START-APP.bat`.** Two things happen: a black window prints
 
 ```
 Cas-OFFinder web app running at http://127.0.0.1:8765
 Press Ctrl+C to stop.
 ```
 
-and your browser opens the app by itself. If it does not, open your browser and
+and your browser opens the tool by itself. If it does not, open your browser and
 go to **<http://127.0.0.1:8765>**.
-
-*(Clicking instead of typing: double-click **start-app.bat** in the project
-folder.)*
 
 Two things to know about that black window:
 
 * **Leave it open.** It *is* the app. Closing it stops the app, and the page in
   your browser stops working.
-* To stop the app when you are done, click the black window and press
-  **Ctrl+C**, or just close it.
+* To stop the app when you are finished, close that window.
 
-Nothing is published to the internet by this. `127.0.0.1` means "this computer";
-nobody else can reach it.
+Nothing is published to the internet by this. `127.0.0.1` means "this computer
+only"; nobody else can reach the page, and your sequences never leave your
+machine.
 
-## Step 8 — Tell the app where the genome is
+## Step 7 — Check the genome is set (usually nothing to do)
 
-In the app, the left-hand column starts with **Genome**.
+In the app, the left-hand column starts with **Genome**. If you used
+`2-GET-GENOME.bat`, the path is already filled in and the small dot next to the
+dropdown is **green** — the genome was found, and there is nothing for you to do
+here.
 
-1. In the dropdown, choose **Human (GRCh38/hg38)**.
-2. In the box labelled **Path to FASTA folder or .2bit file**, type:
-   `C:\genomes\hg38.2bit`
-3. Click outside the box. The small dot next to the dropdown turns **green**
-   when the file is found. Red means the path is wrong — check for typos, and
-   check the file name in File Explorer.
+If the dot is red, or you downloaded the genome yourself in a browser:
 
-This is saved, so you only do it once.
+1. In the dropdown, choose the species, e.g. **Human (GRCh38/hg38)**.
+2. In the box labelled **Path to FASTA folder or .2bit file**, type where the
+   file is, e.g. `C:\genomes\hg38.2bit`.
+3. Click outside the box; the dot turns green when the file is found. Red means
+   the path does not match — check it in File Explorer, including the `.2bit` on
+   the end.
+
+Whatever you set here is saved, so you only do it once.
 
 **Gene annotation (optional, skip it the first time.)** If you also want each
 hit labelled with the gene it falls in, see
 [Adding gene names](#adding-gene-names-optional) at the end.
 
-## Step 9 — Run your first search
+## Step 8 — Run your first search
 
 1. In **Guides**, paste a guide sequence — the protospacer **without** the PAM,
    20 bases. If you have nothing to hand, this one is a well-known test guide:
@@ -245,15 +224,16 @@ underneath shows what is happening. When it finishes you get a summary, a
 ranked shortlist of the most plausible off-targets, an alignment view, charts,
 and a table you can filter and download as CSV or as a PDF report.
 
-You are done. From now on, starting the tool is just: double-click
-**start-app.bat**.
+You are done. From now on, using the tool is just: double-click
+**3-START-APP.bat**.
 
 ---
 
 ## If something goes wrong
 
-Run `python check-setup.py` first — it catches most of these by itself. The rest,
-in the order people actually hit them:
+**Double-click `WHATS-MISSING.bat` first** — it checks everything and prints, in
+plain words, what is ready and what is not. It changes nothing. The failures
+people actually hit, in order:
 
 **"python is not recognized as an internal or external command"**
 Python is not installed, or the "Add python.exe to PATH" box was not ticked in
@@ -269,9 +249,10 @@ Git is not installed (Step 2), or the window was open before you installed it.
 Open a new Command Prompt window.
 
 **"No cas-offinder executable found" in the app**
-`cas-offinder.exe` is not in the project folder. Re-do Step 4, and check it is in
-`Documents\cas-offinder-user-friendly\`, next to the `offinder-web` folder — not
-still inside the zip, and not inside `offinder-web`.
+`cas-offinder.exe` is not in the project folder. Run `1-SETUP.bat` again and read
+what it says; if the download failed, the box in Step 4 tells you how to do it by
+hand. The file belongs next to the `.bat` files, not inside the zip and not
+inside `offinder-web`.
 
 **"No OpenCL device of type 'C' is available on this machine"**
 The search engine uses your graphics chip or processor through something called
@@ -286,16 +267,21 @@ driver, install Intel's CPU OpenCL runtime from
 **"No binary available — using the built-in Python search"**
 The app did not find `cas-offinder.exe` and fell back to its own slow search.
 That is fine for a plasmid or one small chromosome, and far too slow for a whole
-genome — it will look like it has hung. Fix Step 4.
+genome — it will look like it has hung. Run `1-SETUP.bat` again.
 
 **A missing `VCRUNTIME140.dll` or `MSVCP140.dll`**
 A Windows support library that some machines lack. Install it from
 <https://aka.ms/vs/17/release/vc_redist.x64.exe>, then try again.
 
 **"Genome path does not exist"**
-The path in the Genome box does not match the file. In File Explorer, open the
-folder, click once on the file, then click the address bar to see the full path,
-and make sure the box matches it exactly — including `.2bit` at the end.
+The path in the Genome box does not match the file. Easiest fix: run
+`2-GET-GENOME.bat`, which sets the path for you. By hand: in File Explorer open
+the folder, click once on the file, click the address bar to see the full path,
+and make the box match it exactly — including `.2bit` at the end.
+
+**The genome download stops part way, or the file is smaller than 797 MB**
+Run `2-GET-GENOME.bat` again; it carries on from where it stopped. It also warns
+you if the file ended up too small to be the real genome.
 
 **The page says the genome dot is green but the search finds nothing at all**
 Check the guide sequence is the protospacer **without** the PAM, and that all
@@ -337,10 +323,10 @@ whether it is exonic, intronic or intergenic.
 2. The file ends in `.gz`, which Windows cannot open on its own, and the tool
    needs it unpacked. Install **7-Zip** from <https://www.7-zip.org/> (free),
    then right-click the file → **7-Zip → Extract Here**. You get
-   `hg38.ncbiRefSeq.gtf`, about 1.5 GB. Put it in `C:\genomes` next to the
-   genome.
-3. In the app, put that path in the **Gene annotation GTF** box:
-   `C:\genomes\hg38.ncbiRefSeq.gtf`
+   `hg38.ncbiRefSeq.gtf`, about 1.5 GB. Put it in the project's `genomes`
+   folder, next to the genome file.
+3. In the app, put that path in the **Gene annotation GTF** box, e.g.
+   `C:\Users\you\Documents\cas-offinder-user-friendly\genomes\hg38.ncbiRefSeq.gtf`
 
 The first search after starting the app is then about a minute slower, because
 the file is read once and remembered.
@@ -363,11 +349,17 @@ stays where it is too.
 | file or folder | what it is |
 |---|---|
 | `README.md` | this guide |
-| `check-setup.py` | the check in Step 6: reports what is ready and what is missing |
-| `check-setup.bat` | double-click version of the same check |
-| `start-app.bat` | double-click version of "start the app" |
+| `1-SETUP.bat` | step 4: downloads the search engine, checks your computer |
+| `2-GET-GENOME.bat` | step 5: downloads a genome and tells the app where it is |
+| `3-START-APP.bat` | step 6: starts the tool — the one you use every day |
+| `WHATS-MISSING.bat` | the check to run when something does not work |
 | `offinder-web\` | the app itself, and its own README describing every feature |
-| `cas-offinder.exe` | the search engine — you add this yourself in Step 4 |
+| `cas-offinder.exe` | the search engine — `1-SETUP.bat` puts it here |
+| `genomes\` | where `2-GET-GENOME.bat` puts the genome |
+
+`first-run.py`, `get-genome.py` and `check-setup.py` are what those `.bat` files
+run; you never need to call them yourself, but you can read them — they are
+short.
 
 A full description of what the tool can do — scores, bulges, the alignment view,
 exports — is in [offinder-web/README.md](offinder-web/README.md).

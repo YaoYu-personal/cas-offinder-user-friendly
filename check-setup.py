@@ -111,8 +111,9 @@ else:
     missing("The cas-offinder search program is not here.",
             "Download cas-offinder_windows_x86-64.zip from "
             "https://github.com/snugel/cas-offinder/releases/tag/2.4.1 , "
-            "open the zip, and copy cas-offinder.exe into the offinder-web "
-            "folder. Step 4 of the setup guide walks through it.")
+            "open the zip, and copy cas-offinder.exe into this folder - the "
+            "one with the .bat files in it. Or just double-click "
+            "1-SETUP.bat, which downloads it for you.")
 
 # -------------------------------------------------- can it actually run? ----
 if binary:
@@ -169,8 +170,8 @@ header("Genome")
 gpath = os.path.join(WEB, "genomes.json")
 if not os.path.isfile(gpath):
     note("No genome has been set yet (that is normal before the first run). "
-         "Start the app and set the genome file in the Genome panel on the "
-         "left of the app - step 8 of the guide.")
+         "Double-click 2-GET-GENOME.bat to download one, or set the path "
+         "by hand in the app's Genome box.")
 else:
     try:
         with open(gpath) as fh:
